@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: taskflow-api
+    env: node
+    buildCommand: npm install
+    startCommand: node src/index.js
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL
+        value: https://your-frontend.netlify.app
+    disk:
+      name: taskflow-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
